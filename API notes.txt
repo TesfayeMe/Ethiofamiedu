@@ -1,0 +1,81 @@
+Here are API Notes
+
+1. login API /api/signin
+  ==>SELECT u.user_id, u.email AS user-email, u.status AS User_Status, prf.first_name, prf.last_name, prf.profile_picture_url, pw.created_at AS Password_created_on FROM `user` u JOIN profile prf ON prf.user_id = u.user_id JOIN password pw ON pw.user_id = u.user_id WHERE u.email = 'kos@mel.com' AND pw.password_hash = '123' AND pw.status = 'active';
+2. signup API  /api/signup
+	 -check if user exist
+	  if doesn't exist
+     -add user-info
+	 -add profile-info  -- use user_id || delete added user-info
+	 -add password-info -- use user_id || delete added user-info and added profile-info
+	 else
+	  reject request!
+
+      -INSERT INTO user(email) values('ast@keb.com');
+        -INSERT INTO profile(user_id, first_name, last_name, bio) values(3, 'aster', 'kebede', 'bye bye');
+         -INSERT INTO password(password_hash, user_id) values('112', 3);
+
+3. adduser API
+   -- check requester if admin
+     if admin 
+	 - insert into user(email, role) values('hib@tib.com', 'instructor');
+	  =>take user id by this email;
+	 - insert into profile(user_id, first_name, last_name, bio) values(3, 'hibsit', 'tibebu', 'last time');|| delete added user-info
+	 - insert into password(password_hash, user_id) values('45', 3);  || delete added user-info and added profile-info
+4. updateuser
+   -check requester if himself
+    if himself
+	- UPDATE profile prf JOIN user u ON u.user_id = prf.user_id SET prf.first_name ='bekele', prf.last_name='tenagne', prf.bio='updated_bio', prf.profile_picture_url ='updated_url' WHERE u.user_id = 3;
+check password field has change, if so check if password is changed,
+if password is similar to current, => try again
+else	 
+	- update password pass JOIN user u ON u.user_id = pass.user_id set pass.password_hash = '900' WHERE u.user_id = 3;
+	-- for admin to change user role
+	-- check requester is admin
+	update user u set role = ? where user_id = ?;
+5. deleteuser
+   -check requester if admin
+   - update user set status = 'deactive' where user_id = ?
+6. fetchuser
+  -- for user him feching his profile;
+  SELECT u.user_id, u.email AS user-email, u.status AS User_Status, prf.first_name, prf.last_name, prf.profile_picture_url FROM `user` u JOIN profile prf ON prf.user_id = u.user_id WHERE u.user_id = 3;
+  
+  -- for admin user managment,
+  
+  -- check if admin
+  -- for list of users
+    select 
+
+  
+ 6.1 getuserbyemail
+ 6.2 getalluser
+7. createCourse
+8. fetchCourse
+8.1 byCourseID
+8.2 getAllcourse
+9. updatecourse
+10. deletecourse
+11.createlessons
+12.fetchlesson
+    byid
+    all
+13. dletelesson
+14. udatelesson
+15. createvideo
+16. fetchvideo
+    all
+	byid
+17. createexercises
+18. updateexercise
+19. deleteexerices
+20.fetchexercise
+   all
+   byid
+21.  createMaterials
+22.  deletematerials
+23.  updatematerials
+24.  fetchmaterials
+     all
+	 byid
+25.. passwordChanged
+
